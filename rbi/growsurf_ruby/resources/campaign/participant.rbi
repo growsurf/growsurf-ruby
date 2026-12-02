@@ -173,6 +173,7 @@ module GrowsurfRuby
             first_name: String,
             group_id: T.nilable(String),
             ip_address: String,
+            us_state: T.nilable(String),
             is_affiliate: T::Boolean,
             language: GrowsurfRuby::Campaign::Language::OrSymbol,
             last_name: String,
@@ -193,6 +194,11 @@ module GrowsurfRuby
           first_name: nil,
           group_id: nil,
           ip_address: nil,
+          # The US state the person is in, as a two-letter code such as `FL`. Omit it or
+          # send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this
+          # state, or the state of the signup's location, is listed in
+          # `compliance.blockedUsStates`. Any other value is rejected with `400`.
+          us_state: nil,
           # Affiliate programs only. Controls affiliate enrollment for a new participant.
           # `true` enrolls the participant with `affiliateStatus: APPROVED`; `false`
           # creates a non-affiliate without `affiliateStatus`. Existing participants are

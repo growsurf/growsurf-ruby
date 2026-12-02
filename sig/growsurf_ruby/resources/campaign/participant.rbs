@@ -52,6 +52,7 @@ module GrowsurfRuby
           ?first_name: String,
           ?group_id: String?,
           ?ip_address: String,
+          ?us_state: String?,
           ?is_affiliate: bool,
           ?language: GrowsurfRuby::Models::Campaign::language,
           ?last_name: String,

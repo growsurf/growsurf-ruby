@@ -34,6 +34,15 @@ module GrowsurfRuby
         #   @return [String, nil]
         optional :ip_address, String, api_name: :ipAddress
 
+        # @!attribute us_state
+        #   The US state the person is in, as a two-letter code such as `FL`. Omit it or
+        #   send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this
+        #   state, or the state of the signup's location, is listed in
+        #   `compliance.blockedUsStates`. Any other value is rejected with `400`.
+        #
+        #   @return [String, nil]
+        optional :us_state, String, api_name: :usState, nil?: true
+
         # @!attribute is_affiliate
         #   Affiliate programs only. Controls affiliate enrollment for a new participant.
         #   `true` enrolls the participant with `affiliateStatus: APPROVED`; `false` creates
@@ -98,7 +107,7 @@ module GrowsurfRuby
         #   @return [String, nil]
         optional :referred_by, String, api_name: :referredBy
 
-        # @!method initialize(email:, fingerprint: nil, first_name: nil, group_id: nil, ip_address: nil, is_affiliate: nil, language: nil, last_name: nil, metadata: nil, mobile_instance_id: nil, referral_status: nil, referred_at: nil, referred_by: nil)
+        # @!method initialize(email:, fingerprint: nil, first_name: nil, group_id: nil, ip_address: nil, us_state: nil, is_affiliate: nil, language: nil, last_name: nil, metadata: nil, mobile_instance_id: nil, referral_status: nil, referred_at: nil, referred_by: nil)
         #   Some parameter documentations has been truncated, see
         #   {GrowsurfRuby::Models::Campaign::Create} for more details.
         #
@@ -111,6 +120,8 @@ module GrowsurfRuby
         #   @param group_id [String, nil]
         #
         #   @param ip_address [String]
+        #
+        #   @param us_state [String, nil] The US state the person is in, as a two-letter code such as `FL`. Omit it or send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this state, or the state of the signup's location, is listed in `compliance.blockedUsStates`. Any other value is rejected with `400`.
         #
         #   @param is_affiliate [Boolean] Affiliate programs only. Controls affiliate enrollment for a new participant.
         #

@@ -80,6 +80,7 @@ module GrowsurfRuby
         ?fingerprint: String,
         ?first_name: String,
         ?ip_address: String,
+        ?us_state: String?,
         ?language: GrowsurfRuby::Models::Campaign::language,
         ?last_name: String,
         ?metadata: ::Hash[Symbol, top],

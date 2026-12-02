@@ -23,6 +23,9 @@ module GrowsurfRuby
       sig { returns(T.nilable(T::Boolean)) }
       attr_accessor :approval_required
 
+      # How long commissions continue to be earned for a referred customer: `FOREVER`,
+      # `REPEATING`, or `ONCE`. Only applies when `event` is `SALE`. `null` for `CLICK`
+      # and `LEAD` commissions, which pay once per event.
       sig { returns(T.nilable(String)) }
       attr_accessor :duration
 
@@ -54,6 +57,7 @@ module GrowsurfRuby
       sig { returns(T.nilable(String)) }
       attr_accessor :intro_amount_iso
 
+      # How long the introductory rate applies: `REPEATING` or `ONCE`.
       sig { returns(T.nilable(String)) }
       attr_accessor :intro_duration
 
