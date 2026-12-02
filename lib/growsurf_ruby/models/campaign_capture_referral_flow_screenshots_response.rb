@@ -18,8 +18,8 @@ module GrowsurfRuby
       required :generated_at, Time, api_name: :generatedAt
 
       # @!attribute screenshots
-      #   One preview image per view: the referrer window a participant sees, and the
-      #   referred-friend experience.
+      #   One preview image per view: what a participant sees when they share, and
+      #   what a referred friend sees.
       #
       #   @return [Array<GrowsurfRuby::Models::CampaignCaptureReferralFlowScreenshotsResponse::Screenshot>]
       required :screenshots,
@@ -38,7 +38,7 @@ module GrowsurfRuby
       #
       #   @param generated_at [Time] When these screenshots were rendered.
       #
-      #   @param screenshots [Array<GrowsurfRuby::Models::CampaignCaptureReferralFlowScreenshotsResponse::Screenshot>] One preview image per view: the referrer window a participant sees, and the refe
+      #   @param screenshots [Array<GrowsurfRuby::Models::CampaignCaptureReferralFlowScreenshotsResponse::Screenshot>] One preview image per view: what a participant sees when they share, and what a
 
       class Screenshot < GrowsurfRuby::Internal::Type::BaseModel
         # @!attribute content_type

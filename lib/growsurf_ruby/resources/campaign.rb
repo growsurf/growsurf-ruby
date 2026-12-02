@@ -184,13 +184,16 @@ module GrowsurfRuby
         )
       end
 
-      # Renders the program's current saved configuration into two preview images: the
-      # referrer window a participant sees, and the referred-friend experience. Use them
-      # to show a person what the draft looks like before anything launches. The images
-      # render GrowSurf's own preview, not the program's installed website, so they do
-      # not prove an installation. Each URL is private and expires; capture again when
-      # you need a fresh view. Only the account owner's credential can capture
-      # screenshots, and the endpoint takes no request body.
+      # Renders the program's current saved configuration into two preview images: what
+      # a participant sees when they share, and what a referred friend sees. When the
+      # program uses GrowSurf-hosted pages, the images show those pages. Otherwise they
+      # show the GrowSurf window and the referred-friend experience on a sample page. If
+      # a hosted page cannot be loaded, that image shows the sample page instead. Use
+      # them to show a person what the draft looks like before anything launches. The
+      # images do not show the program's installed website, so they do not prove an
+      # installation. Each URL is private and expires; capture again when you need a
+      # fresh view. Only the account owner's credential can capture screenshots, and the
+      # endpoint takes no request body.
       #
       # @overload capture_referral_flow_screenshots(id, request_options: {})
       #
@@ -247,7 +250,7 @@ module GrowsurfRuby
       # participant endpoints. Use this endpoint from your backend after your mobile app
       # authenticates a signed-in user. The program must have mobile SDK access enabled.
       #
-      # @overload create_mobile_participant_token(id, email:, fingerprint: nil, first_name: nil, ip_address: nil, language: nil, last_name: nil, metadata: nil, mobile_instance_id: nil, referral_status: nil, referred_at: nil, referred_by: nil, request_options: {})
+      # @overload create_mobile_participant_token(id, email:, fingerprint: nil, first_name: nil, ip_address: nil, us_state: nil, language: nil, last_name: nil, metadata: nil, mobile_instance_id: nil, referral_status: nil, referred_at: nil, referred_by: nil, request_options: {})
       #
       # @param id [String] GrowSurf program ID.
       #
@@ -258,6 +261,8 @@ module GrowsurfRuby
       # @param first_name [String]
       #
       # @param ip_address [String]
+      #
+      # @param us_state [String, nil] The US state the person is in, as a two-letter code such as `FL`. Omit it or send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this state, or the state of the signup's location, is listed in `compliance.blockedUsStates`. Any other value is rejected with `400`.
       #
       # @param language [Symbol, GrowsurfRuby::Models::Campaign::Language] The language of the participant's portal and program emails. Stored when it is one of the program's languages. A regional tag maps to its language (for example, `fr-BE` is stored as `fr`). Any other value is ignored and the program's base language applies. Applied only when this request creates the participant.
       #

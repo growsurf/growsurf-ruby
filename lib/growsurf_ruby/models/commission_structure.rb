@@ -25,6 +25,9 @@ module GrowsurfRuby
                nil?: true
 
       # @!attribute duration
+      #   How long commissions continue to be earned for a referred customer: `FOREVER`,
+      #   `REPEATING`, or `ONCE`. Only applies when `event` is `SALE`. `null` for `CLICK`
+      #   and `LEAD` commissions, which pay once per event.
       #
       #   @return [String, nil]
       optional :duration, String, nil?: true
@@ -69,6 +72,7 @@ module GrowsurfRuby
       optional :intro_amount_iso, String, api_name: :introAmountISO, nil?: true
 
       # @!attribute intro_duration
+      #   How long the introductory rate applies: `REPEATING` or `ONCE`.
       #
       #   @return [String, nil]
       optional :intro_duration, String, api_name: :introDuration, nil?: true

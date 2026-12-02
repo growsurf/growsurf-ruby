@@ -20,8 +20,8 @@ module GrowsurfRuby
       sig { returns(Time) }
       attr_accessor :generated_at
 
-      # One preview image per view: the referrer window a participant sees, and the
-      # referred-friend experience.
+      # One preview image per view: what a participant sees when they share, and
+      # what a referred friend sees.
       sig do
         returns(
           T::Array[
@@ -47,8 +47,8 @@ module GrowsurfRuby
         expires_at:,
         # When these screenshots were rendered.
         generated_at:,
-        # One preview image per view: the referrer window a participant sees, and the
-        # referred-friend experience.
+        # One preview image per view: what a participant sees when they share, and
+        # what a referred friend sees.
         screenshots:
       )
       end

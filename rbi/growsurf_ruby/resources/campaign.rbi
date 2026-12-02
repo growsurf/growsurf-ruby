@@ -163,13 +163,16 @@ module GrowsurfRuby
       )
       end
 
-      # Renders the program's current saved configuration into two preview images: the
-      # referrer window a participant sees, and the referred-friend experience. Use them
-      # to show a person what the draft looks like before anything launches. The images
-      # render GrowSurf's own preview, not the program's installed website, so they do
-      # not prove an installation. Each URL is private and expires; capture again when
-      # you need a fresh view. Only the account owner's credential can capture
-      # screenshots, and the endpoint takes no request body.
+      # Renders the program's current saved configuration into two preview images: what
+      # a participant sees when they share, and what a referred friend sees. When the
+      # program uses GrowSurf-hosted pages, the images show those pages. Otherwise they
+      # show the GrowSurf window and the referred-friend experience on a sample page. If
+      # a hosted page cannot be loaded, that image shows the sample page instead. Use
+      # them to show a person what the draft looks like before anything launches. The
+      # images do not show the program's installed website, so they do not prove an
+      # installation. Each URL is private and expires; capture again when you need a
+      # fresh view. Only the account owner's credential can capture screenshots, and the
+      # endpoint takes no request body.
       sig do
         params(
           id: String,
@@ -221,6 +224,7 @@ module GrowsurfRuby
           fingerprint: String,
           first_name: String,
           ip_address: String,
+          us_state: T.nilable(String),
           language: GrowsurfRuby::Campaign::Language::OrSymbol,
           last_name: String,
           metadata: T::Hash[Symbol, T.anything],
@@ -241,6 +245,11 @@ module GrowsurfRuby
         fingerprint: nil,
         first_name: nil,
         ip_address: nil,
+        # The US state the person is in, as a two-letter code such as `FL`. Omit it or
+        # send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this
+        # state, or the state of the signup's location, is listed in
+        # `compliance.blockedUsStates`. Any other value is rejected with `400`.
+        us_state: nil,
         # The language of the participant's portal and program emails. Stored when it is
         # one of the program's languages. A regional tag maps to its language (for
         # example, `fr-BE` is stored as `fr`). Any other value is ignored and the
