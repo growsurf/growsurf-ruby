@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.22.0](https://github.com/growsurf/growsurf-ruby/compare/v1.21.2...v1.22.0) (2026-12-02)
+
+
+### Features
+
+* align campaign and participant models with the REST API ([956626a](https://github.com/growsurf/growsurf-ruby/commit/956626a99c1c3370970ebd69fefc8e5557d0ea0d))
+
 ## [1.21.2](https://github.com/growsurf/growsurf-ruby/compare/v1.21.1...v1.21.2) (2026-11-27)
 
 
