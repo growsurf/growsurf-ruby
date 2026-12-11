@@ -128,6 +128,13 @@ module GrowsurfRuby
         #   @return [Symbol, GrowsurfRuby::Models::CampaignAPI::Reward::Event, nil]
         optional :event, enum: -> { GrowsurfRuby::CampaignAPI::Reward::Event }, nil?: true
 
+        # @!attribute group_id
+        #   The group this reward belongs to (`grp_…`), or `null` for Default. A participant
+        #   earns only their own group's rewards.
+        #
+        #   @return [String, nil]
+        optional :group_id, String, api_name: :groupId, nil?: true
+
         # @!attribute image_url
         #
         #   @return [String, nil]
@@ -218,7 +225,7 @@ module GrowsurfRuby
         #   @return [GrowsurfRuby::Models::RewardTaxValuation, nil]
         optional :value, -> { GrowsurfRuby::RewardTaxValuation }, nil?: true
 
-        # @!method initialize(id:, is_unlimited:, metadata:, type:, commission_structure: nil, conversions_required: nil, coupon_code: nil, description: nil, event: nil, image_url: nil, image_icon_key: nil, limit: nil, limit_duration: nil, next_milestone_prefix: nil, next_milestone_suffix: nil, number_of_winners: nil, order: nil, referral_coupon_code: nil, referral_description: nil, referred_reward_upfront: nil, referred_value: nil, value: nil)
+        # @!method initialize(id:, is_unlimited:, metadata:, type:, commission_structure: nil, conversions_required: nil, coupon_code: nil, description: nil, event: nil, group_id: nil, image_url: nil, image_icon_key: nil, limit: nil, limit_duration: nil, next_milestone_prefix: nil, next_milestone_suffix: nil, number_of_winners: nil, order: nil, referral_coupon_code: nil, referral_description: nil, referred_reward_upfront: nil, referred_value: nil, value: nil)
         #   @param id [String]
         #
         #   @param is_unlimited [Boolean]
@@ -236,6 +243,8 @@ module GrowsurfRuby
         #   @param description [String, nil]
         #
         #   @param event [Symbol, GrowsurfRuby::Models::CampaignAPI::Reward::Event, nil] The referral event that earns this Campaign Reward.
+        #
+        #   @param group_id [String, nil]
         #
         #   @param image_url [String, nil]
         #

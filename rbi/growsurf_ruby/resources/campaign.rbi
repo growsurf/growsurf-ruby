@@ -223,8 +223,10 @@ module GrowsurfRuby
           email: String,
           fingerprint: String,
           first_name: String,
+          group_id: T.nilable(String),
           ip_address: String,
           us_state: T.nilable(String),
+          is_affiliate: T::Boolean,
           language: GrowsurfRuby::Campaign::Language::OrSymbol,
           last_name: String,
           metadata: T::Hash[Symbol, T.anything],
@@ -244,12 +246,14 @@ module GrowsurfRuby
         email:,
         fingerprint: nil,
         first_name: nil,
+        group_id: nil,
         ip_address: nil,
         # The US state the person is in, as a two-letter code such as `FL`. Omit it or
         # send `null` when unknown. A signup is refused with `STATE_RESTRICTED` when this
         # state, or the state of the signup's location, is listed in
         # `compliance.blockedUsStates`. Any other value is rejected with `400`.
         us_state: nil,
+        is_affiliate: nil,
         # The language of the participant's portal and program emails. Stored when it is
         # one of the program's languages. A regional tag maps to its language (for
         # example, `fr-BE` is stored as `fr`). Any other value is ignored and the

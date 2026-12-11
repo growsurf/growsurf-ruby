@@ -48,8 +48,8 @@ module GrowsurfRuby
 
         # @!attribute currency_iso
         #
-        #   @return [String]
-        required :currency_iso, String, api_name: :currencyISO
+        #   @return [String, nil]
+        required :currency_iso, String, api_name: :currencyISO, nil?: true
 
         # @!attribute participant_id
         #
@@ -116,7 +116,7 @@ module GrowsurfRuby
         #   @param amount [Integer]
         #   @param commission_ids [Array<String>]
         #   @param created_at [Integer]
-        #   @param currency_iso [String]
+        #   @param currency_iso [String, nil]
         #   @param participant_id [String]
         #   @param status [Symbol, GrowsurfRuby::Models::ParticipantPayoutList::Payout::Status]
         #   @param amount_in_campaign_currency [Integer, nil]

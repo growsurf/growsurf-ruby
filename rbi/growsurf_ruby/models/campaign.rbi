@@ -152,6 +152,9 @@ module GrowsurfRuby
         sig { returns(T.nilable(String)) }
         attr_accessor :image_url
 
+        sig { returns(T.nilable(String)) }
+        attr_accessor :group_id
+
         # The starter icon shown for the reward, or `null` when `imageUrl` is your own
         # image.
         sig do
@@ -245,6 +248,7 @@ module GrowsurfRuby
             event:
               T.nilable(GrowsurfRuby::CampaignAPI::Reward::Event::OrSymbol),
             image_url: T.nilable(String),
+            group_id: T.nilable(String),
             image_icon_key:
               T.nilable(
                 GrowsurfRuby::CampaignAPI::Reward::ImageIconKey::OrSymbol
@@ -283,6 +287,7 @@ module GrowsurfRuby
           # Rewards return `CONVERSION`.
           event: nil,
           image_url: nil,
+          group_id: nil,
           # The starter icon shown for the reward, or `null` when `imageUrl` is your own
           # image.
           image_icon_key: nil,
@@ -329,6 +334,7 @@ module GrowsurfRuby
                   GrowsurfRuby::CampaignAPI::Reward::Event::TaggedSymbol
                 ),
               image_url: T.nilable(String),
+              group_id: T.nilable(String),
               image_icon_key:
                 T.nilable(
                   GrowsurfRuby::CampaignAPI::Reward::ImageIconKey::TaggedSymbol
