@@ -342,8 +342,7 @@ module GrowsurfRuby
         optional :shares_per_participant, Float, api_name: :sharesPerParticipant
 
         # @!method initialize(participation_rate: nil, referral_conversion_rate: nil, shares_per_participant: nil)
-        #   Derived referral rates, each a ratio in the range 0–1 (0 when its denominator is
-        #   0).
+        #   Referral rates can exceed 1. A rate is 0 when its denominator is 0.
         #
         #   @param participation_rate [Float] `participants` divided by `uniqueImpressions`.
         #
