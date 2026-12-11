@@ -43,8 +43,8 @@ module GrowsurfRuby
 
         # @!attribute created_at
         #
-        #   @return [Integer]
-        required :created_at, Integer, api_name: :createdAt
+        #   @return [Integer, nil]
+        required :created_at, Integer, api_name: :createdAt, nil?: true
 
         # @!attribute currency_iso
         #
@@ -115,7 +115,7 @@ module GrowsurfRuby
         #   @param id [String]
         #   @param amount [Integer]
         #   @param commission_ids [Array<String>]
-        #   @param created_at [Integer]
+        #   @param created_at [Integer, nil]
         #   @param currency_iso [String, nil]
         #   @param participant_id [String]
         #   @param status [Symbol, GrowsurfRuby::Models::ParticipantPayoutList::Payout::Status]

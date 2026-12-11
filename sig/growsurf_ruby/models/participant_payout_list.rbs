@@ -31,7 +31,7 @@ module GrowsurfRuby
           id: String,
           amount: Integer,
           commission_ids: ::Array[String],
-          created_at: Integer,
+          created_at: Integer?,
           currency_iso: String?,
           participant_id: String,
           status: GrowsurfRuby::Models::ParticipantPayoutList::Payout::status,
@@ -54,7 +54,7 @@ module GrowsurfRuby
 
         attr_accessor commission_ids: ::Array[String]
 
-        attr_accessor created_at: Integer
+        attr_accessor created_at: Integer?
 
         attr_accessor currency_iso: String?
 
@@ -96,7 +96,7 @@ module GrowsurfRuby
           id: String,
           amount: Integer,
           commission_ids: ::Array[String],
-          created_at: Integer,
+          created_at: Integer?,
           currency_iso: String?,
           participant_id: String,
           status: GrowsurfRuby::Models::ParticipantPayoutList::Payout::status,
@@ -116,7 +116,7 @@ module GrowsurfRuby
           id: String,
           amount: Integer,
           commission_ids: ::Array[String],
-          created_at: Integer,
+          created_at: Integer?,
           currency_iso: String?,
           participant_id: String,
           status: GrowsurfRuby::Models::ParticipantPayoutList::Payout::status,

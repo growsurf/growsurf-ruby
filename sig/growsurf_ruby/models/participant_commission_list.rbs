@@ -30,7 +30,7 @@ module GrowsurfRuby
         {
           id: String,
           amount: Integer?,
-          created_at: Integer,
+          created_at: Integer?,
           currency_iso: String,
           event: GrowsurfRuby::Models::ParticipantCommissionList::Commission::event,
           referred_id: String,
@@ -56,7 +56,7 @@ module GrowsurfRuby
 
         attr_accessor amount: Integer?
 
-        attr_accessor created_at: Integer
+        attr_accessor created_at: Integer?
 
         attr_accessor currency_iso: String
 
@@ -107,7 +107,7 @@ module GrowsurfRuby
         def initialize: (
           id: String,
           amount: Integer?,
-          created_at: Integer,
+          created_at: Integer?,
           currency_iso: String,
           event: GrowsurfRuby::Models::ParticipantCommissionList::Commission::event,
           referred_id: String,
@@ -131,7 +131,7 @@ module GrowsurfRuby
         def to_hash: -> {
           id: String,
           amount: Integer?,
-          created_at: Integer,
+          created_at: Integer?,
           currency_iso: String,
           event: GrowsurfRuby::Models::ParticipantCommissionList::Commission::event,
           referred_id: String,

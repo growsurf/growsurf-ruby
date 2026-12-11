@@ -44,8 +44,8 @@ module GrowsurfRuby
 
         # @!attribute created_at
         #
-        #   @return [Integer]
-        required :created_at, Integer, api_name: :createdAt
+        #   @return [Integer, nil]
+        required :created_at, Integer, api_name: :createdAt, nil?: true
 
         # @!attribute email
         #
@@ -68,8 +68,8 @@ module GrowsurfRuby
 
         # @!attribute updated_at
         #
-        #   @return [Integer]
-        required :updated_at, Integer, api_name: :updatedAt
+        #   @return [Integer, nil]
+        required :updated_at, Integer, api_name: :updatedAt, nil?: true
 
         # @!attribute first_name
         #
@@ -95,11 +95,11 @@ module GrowsurfRuby
 
         # @!method initialize(id:, created_at:, email:, referral_status:, referred_by:, updated_at:, first_name: nil, last_name: nil, referral_credit_expired_at: nil, referral_triggered_at: nil)
         #   @param id [String]
-        #   @param created_at [Integer]
+        #   @param created_at [Integer, nil]
         #   @param email [String]
         #   @param referral_status [Symbol, GrowsurfRuby::Models::Campaign::ReferralStatus]
         #   @param referred_by [String]
-        #   @param updated_at [Integer]
+        #   @param updated_at [Integer, nil]
         #   @param first_name [String, nil]
         #   @param last_name [String, nil]
         #

@@ -61,7 +61,7 @@ module GrowsurfRuby
         sig { returns(String) }
         attr_accessor :id
 
-        sig { returns(Integer) }
+        sig { returns(T.nilable(Integer)) }
         attr_accessor :created_at
 
         sig { returns(String) }
@@ -73,7 +73,7 @@ module GrowsurfRuby
         sig { returns(String) }
         attr_accessor :referred_by
 
-        sig { returns(Integer) }
+        sig { returns(T.nilable(Integer)) }
         attr_accessor :updated_at
 
         sig { returns(T.nilable(String)) }
@@ -93,11 +93,11 @@ module GrowsurfRuby
         sig do
           params(
             id: String,
-            created_at: Integer,
+            created_at: T.nilable(Integer),
             email: String,
             referral_status: GrowsurfRuby::Campaign::ReferralStatus::OrSymbol,
             referred_by: String,
-            updated_at: Integer,
+            updated_at: T.nilable(Integer),
             first_name: T.nilable(String),
             last_name: T.nilable(String),
             referral_credit_expired_at: T.nilable(Integer),
@@ -124,12 +124,12 @@ module GrowsurfRuby
           override.returns(
             {
               id: String,
-              created_at: Integer,
+              created_at: T.nilable(Integer),
               email: String,
               referral_status:
                 GrowsurfRuby::Campaign::ReferralStatus::TaggedSymbol,
               referred_by: String,
-              updated_at: Integer,
+              updated_at: T.nilable(Integer),
               first_name: T.nilable(String),
               last_name: T.nilable(String),
               referral_credit_expired_at: T.nilable(Integer),

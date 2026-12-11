@@ -38,8 +38,8 @@ module GrowsurfRuby
 
         # @!attribute created_at
         #
-        #   @return [Integer]
-        required :created_at, Integer, api_name: :createdAt
+        #   @return [Integer, nil]
+        required :created_at, Integer, api_name: :createdAt, nil?: true
 
         # @!attribute currency_iso
         #
@@ -138,7 +138,7 @@ module GrowsurfRuby
         # @!method initialize(id:, amount:, created_at:, currency_iso:, event:, referred_id:, referrer_id:, sale_amount:, status:, amount_in_campaign_currency: nil, approved_at: nil, campaign_currency_iso: nil, exchange_rate: nil, exchange_rate_at: nil, fx_error: nil, hold_duration: nil, paid_at: nil, payout_queued_at: nil, provider: nil, reversed_at: nil, sale_amount_in_campaign_currency: nil)
         #   @param id [String]
         #   @param amount [Integer, nil]
-        #   @param created_at [Integer]
+        #   @param created_at [Integer, nil]
         #   @param currency_iso [String]
         #   @param event [Symbol, GrowsurfRuby::Models::ParticipantCommissionList::Commission::Event] The event that generated this commission. Legacy commissions return `SALE`.
         #   @param referred_id [String]

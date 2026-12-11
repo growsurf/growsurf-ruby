@@ -63,7 +63,7 @@ module GrowsurfRuby
         sig { returns(T.nilable(Integer)) }
         attr_accessor :amount
 
-        sig { returns(Integer) }
+        sig { returns(T.nilable(Integer)) }
         attr_accessor :created_at
 
         sig { returns(String) }
@@ -148,7 +148,7 @@ module GrowsurfRuby
           params(
             id: String,
             amount: T.nilable(Integer),
-            created_at: Integer,
+            created_at: T.nilable(Integer),
             currency_iso: String,
             event:
               GrowsurfRuby::ParticipantCommissionList::Commission::Event::OrSymbol,
@@ -202,7 +202,7 @@ module GrowsurfRuby
             {
               id: String,
               amount: T.nilable(Integer),
-              created_at: Integer,
+              created_at: T.nilable(Integer),
               currency_iso: String,
               event:
                 GrowsurfRuby::ParticipantCommissionList::Commission::Event::TaggedSymbol,
