@@ -3,13 +3,13 @@ module GrowsurfRuby
     type affiliate_invite =
       {
         accepted_at: Integer?,
-        created_at: Integer,
+        created_at: Integer?,
         email: String,
-        expires_at: Integer,
+        expires_at: Integer?,
         first_name: String?,
         id: String,
         last_name: String?,
-        last_sent_at: Integer,
+        last_sent_at: Integer?,
         revoked_at: Integer?,
         status: GrowsurfRuby::Models::AffiliateInvite::status
       }
@@ -17,17 +17,13 @@ module GrowsurfRuby
     class AffiliateInvite < GrowsurfRuby::Internal::Type::BaseModel
       attr_accessor accepted_at: Integer?
 
-      attr_reader created_at: Integer?
-
-      def created_at=: (Integer) -> Integer
+      attr_accessor created_at: Integer?
 
       attr_reader email: String?
 
       def email=: (String) -> String
 
-      attr_reader expires_at: Integer?
-
-      def expires_at=: (Integer) -> Integer
+      attr_accessor expires_at: Integer?
 
       attr_accessor first_name: String?
 
@@ -37,9 +33,7 @@ module GrowsurfRuby
 
       attr_accessor last_name: String?
 
-      attr_reader last_sent_at: Integer?
-
-      def last_sent_at=: (Integer) -> Integer
+      attr_accessor last_sent_at: Integer?
 
       attr_accessor revoked_at: Integer?
 
@@ -51,26 +45,26 @@ module GrowsurfRuby
 
       def initialize: (
         ?accepted_at: Integer?,
-        ?created_at: Integer,
+        ?created_at: Integer?,
         ?email: String,
-        ?expires_at: Integer,
+        ?expires_at: Integer?,
         ?first_name: String?,
         ?id: String,
         ?last_name: String?,
-        ?last_sent_at: Integer,
+        ?last_sent_at: Integer?,
         ?revoked_at: Integer?,
         ?status: GrowsurfRuby::Models::AffiliateInvite::status
       ) -> void
 
       def to_hash: -> {
         accepted_at: Integer?,
-        created_at: Integer,
+        created_at: Integer?,
         email: String,
-        expires_at: Integer,
+        expires_at: Integer?,
         first_name: String?,
         id: String,
         last_name: String?,
-        last_sent_at: Integer,
+        last_sent_at: Integer?,
         revoked_at: Integer?,
         status: GrowsurfRuby::Models::AffiliateInvite::status
       }

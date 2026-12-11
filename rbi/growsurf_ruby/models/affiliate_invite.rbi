@@ -14,10 +14,7 @@ module GrowsurfRuby
 
       # When the invite was created, in Unix milliseconds.
       sig { returns(T.nilable(Integer)) }
-      attr_reader :created_at
-
-      sig { params(created_at: Integer).void }
-      attr_writer :created_at
+      attr_accessor :created_at
 
       # Invitee email address.
       sig { returns(T.nilable(String)) }
@@ -28,10 +25,7 @@ module GrowsurfRuby
 
       # When the emailed accept link stops working, in Unix milliseconds.
       sig { returns(T.nilable(Integer)) }
-      attr_reader :expires_at
-
-      sig { params(expires_at: Integer).void }
-      attr_writer :expires_at
+      attr_accessor :expires_at
 
       # Invitee first name, when provided.
       sig { returns(T.nilable(String)) }
@@ -56,10 +50,7 @@ module GrowsurfRuby
 
       # When the invite email was last sent, in Unix milliseconds.
       sig { returns(T.nilable(Integer)) }
-      attr_reader :last_sent_at
-
-      sig { params(last_sent_at: Integer).void }
-      attr_writer :last_sent_at
+      attr_accessor :last_sent_at
 
       # When the invite was revoked, in Unix milliseconds. `null` unless revoked.
       sig { returns(T.nilable(Integer)) }
@@ -80,13 +71,13 @@ module GrowsurfRuby
       sig do
         params(
           accepted_at: T.nilable(Integer),
-          created_at: Integer,
+          created_at: T.nilable(Integer),
           email: String,
-          expires_at: Integer,
+          expires_at: T.nilable(Integer),
           first_name: T.nilable(String),
           id: String,
           last_name: T.nilable(String),
-          last_sent_at: Integer,
+          last_sent_at: T.nilable(Integer),
           revoked_at: T.nilable(Integer),
           status: GrowsurfRuby::AffiliateInvite::Status::OrSymbol
         ).returns(T.attached_class)
@@ -120,13 +111,13 @@ module GrowsurfRuby
         override.returns(
           {
             accepted_at: T.nilable(Integer),
-            created_at: Integer,
+            created_at: T.nilable(Integer),
             email: String,
-            expires_at: Integer,
+            expires_at: T.nilable(Integer),
             first_name: T.nilable(String),
             id: String,
             last_name: T.nilable(String),
-            last_sent_at: Integer,
+            last_sent_at: T.nilable(Integer),
             revoked_at: T.nilable(Integer),
             status:
               T.nilable(GrowsurfRuby::AffiliateInvite::Status::TaggedSymbol)

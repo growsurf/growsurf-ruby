@@ -14,7 +14,7 @@ module GrowsurfRuby
       #   When the invite was created, in Unix milliseconds.
       #
       #   @return [Integer, nil]
-      optional :created_at, Integer, api_name: :createdAt
+      optional :created_at, Integer, api_name: :createdAt, nil?: true
 
       # @!attribute email
       #   Invitee email address.
@@ -26,7 +26,7 @@ module GrowsurfRuby
       #   When the emailed accept link stops working, in Unix milliseconds.
       #
       #   @return [Integer, nil]
-      optional :expires_at, Integer, api_name: :expiresAt
+      optional :expires_at, Integer, api_name: :expiresAt, nil?: true
 
       # @!attribute first_name
       #   Invitee first name, when provided.
@@ -50,7 +50,7 @@ module GrowsurfRuby
       #   When the invite email was last sent, in Unix milliseconds.
       #
       #   @return [Integer, nil]
-      optional :last_sent_at, Integer, api_name: :lastSentAt
+      optional :last_sent_at, Integer, api_name: :lastSentAt, nil?: true
 
       # @!attribute revoked_at
       #   When the invite was revoked, in Unix milliseconds. `null` unless revoked.
@@ -71,11 +71,11 @@ module GrowsurfRuby
       #
       #   @param accepted_at [Integer, nil] When the invite was accepted, in Unix milliseconds. `null` until accepted.
       #
-      #   @param created_at [Integer] When the invite was created, in Unix milliseconds.
+      #   @param created_at [Integer, nil] When the invite was created, in Unix milliseconds.
       #
       #   @param email [String] Invitee email address.
       #
-      #   @param expires_at [Integer] When the emailed accept link stops working, in Unix milliseconds.
+      #   @param expires_at [Integer, nil] When the emailed accept link stops working, in Unix milliseconds.
       #
       #   @param first_name [String, nil] Invitee first name, when provided.
       #
@@ -83,7 +83,7 @@ module GrowsurfRuby
       #
       #   @param last_name [String, nil] Invitee last name, when provided.
       #
-      #   @param last_sent_at [Integer] When the invite email was last sent, in Unix milliseconds.
+      #   @param last_sent_at [Integer, nil] When the invite email was last sent, in Unix milliseconds.
       #
       #   @param revoked_at [Integer, nil] When the invite was revoked, in Unix milliseconds. `null` unless revoked.
       #
