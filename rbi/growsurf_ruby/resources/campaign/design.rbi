@@ -4,6 +4,18 @@ module GrowsurfRuby
   module Resources
     class Campaign
       class Design
+        OfferPopupField = T.type_alias do
+          {
+            key: String,
+            type: T.any(String, Symbol),
+            label: String,
+            isRequired: T::Boolean,
+            title: T.nilable(String),
+            placeholder: T.nilable(String),
+            options: T.nilable(T::Array[String])
+          }
+        end
+
         # Icon configuration for the participant Resources destination.
         ResourcesIcon = T.type_alias do
           {
@@ -78,7 +90,9 @@ module GrowsurfRuby
         def update(
           # GrowSurf program ID.
           id,
-          # Partial design configuration to merge. `resources` accepts visibility, title,
+          # Partial design configuration to merge. `referredExperience.offerPopupFields`
+          # accepts an ordered list of `OfferPopupField` items.
+          # `resources` accepts visibility, title,
           # list/back/copy labels, and an icon with type `DEFAULT`, `IMAGE`, or `NONE`.
           body,
           request_options: {}

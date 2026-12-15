@@ -58,6 +58,9 @@ module GrowsurfRuby
         #   `copyButtonText`, `copiedText`, `emptyState`, and `icon` (`type`: `DEFAULT`, `IMAGE`, or `NONE`, plus
         #   `imageUrl` for `IMAGE`). `emptyStateGraphic` accepts `type` (`DEFAULT`, `IMAGE`, `NONE`),
         #   a starter `key`, and `imageUrl`. Resource items use the Program Resources operations.
+        #   `referredExperience.offerPopupFields` replaces all visible Claim Offer fields.
+        #   Send 1–53 fields in display order. Include exactly one required `email` field.
+        #   Use `text` for `email`, `firstName`, and `lastName`.
         #
         # @param request_options [GrowsurfRuby::RequestOptions, Hash{Symbol=>Object}, nil]
         #
